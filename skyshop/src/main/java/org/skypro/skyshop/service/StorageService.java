@@ -19,24 +19,35 @@ public class StorageService {
     }
 
     private void initializeTestData() {
-        // Создаем тестовые продукты
-        products.put(UUID.randomUUID(), new SimpleProduct(UUID.randomUUID(), "Яблоко", 50));
-        products.put(UUID.randomUUID(), new SimpleProduct(UUID.randomUUID(), "Банан", 70));
-        products.put(UUID.randomUUID(), new DiscountedProduct(UUID.randomUUID(), "Апельсин", 100, 20));
-        products.put(UUID.randomUUID(), new DiscountedProduct(UUID.randomUUID(), "Молоко", 120, 25));
-        products.put(UUID.randomUUID(), new FixPriceProduct(UUID.randomUUID(), "Хлеб"));
-        products.put(UUID.randomUUID(), new FixPriceProduct(UUID.randomUUID(), "Яйца"));
 
-        // Создаем тестовые статьи
-        articles.put(UUID.randomUUID(), new Article(UUID.randomUUID(),
+        UUID appleId = UUID.randomUUID();
+        UUID bananaId = UUID.randomUUID();
+        UUID orangeId = UUID.randomUUID();
+        UUID milkId = UUID.randomUUID();
+        UUID breadId = UUID.randomUUID();
+        UUID eggsId = UUID.randomUUID();
+
+        products.put(appleId, new SimpleProduct(appleId, "Яблоко", 50));
+        products.put(bananaId, new SimpleProduct(bananaId, "Банан", 70));
+        products.put(orangeId, new DiscountedProduct(orangeId, "Апельсин", 100, 20));
+        products.put(milkId, new DiscountedProduct(milkId, "Молоко", 120, 25));
+        products.put(breadId, new FixPriceProduct(breadId, "Хлеб"));
+        products.put(eggsId, new FixPriceProduct(eggsId, "Яйца"));
+
+
+        UUID appleArticleId = UUID.randomUUID();
+        UUID bananaArticleId = UUID.randomUUID();
+        UUID dairyArticleId = UUID.randomUUID();
+
+        articles.put(appleArticleId, new Article(appleArticleId,
                 "Польза яблок",
                 "Яблоки содержат много витаминов и полезны для здоровья. Они богаты клетчаткой и антиоксидантами."));
 
-        articles.put(UUID.randomUUID(), new Article(UUID.randomUUID(),
+        articles.put(bananaArticleId, new Article(bananaArticleId,
                 "Как выбрать бананы",
                 "Выбирайте бананы с желтой кожурой без темных пятен. Зеленые бананы еще не дозрели."));
 
-        articles.put(UUID.randomUUID(), new Article(UUID.randomUUID(),
+        articles.put(dairyArticleId, new Article(dairyArticleId,
                 "Молочные продукты",
                 "Молоко, йогурты и сыры богаты кальцием и важны для здоровья костей."));
     }
@@ -54,5 +65,14 @@ public class StorageService {
         searchables.addAll(products.values());
         searchables.addAll(articles.values());
         return searchables;
+    }
+
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(products.get(id));
+    }
+
+
+    public List<UUID> getProductIds() {
+        return new ArrayList<>(products.keySet());
     }
 }

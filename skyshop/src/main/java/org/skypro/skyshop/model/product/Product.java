@@ -2,6 +2,7 @@ package org.skypro.skyshop.model.product;
 
 import org.skypro.skyshop.model.search.Searchable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.util.UUID;
 import java.util.Objects;
 
