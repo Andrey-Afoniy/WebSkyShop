@@ -1,5 +1,6 @@
 package org.skypro.skyshop.service;
 
+import org.skypro.skyshop.exception.NoSuchProductException;
 import org.skypro.skyshop.model.article.Article;
 import org.skypro.skyshop.model.product.*;
 import org.skypro.skyshop.model.search.Searchable;
@@ -19,7 +20,6 @@ public class StorageService {
     }
 
     private void initializeTestData() {
-
         UUID appleId = UUID.randomUUID();
         UUID bananaId = UUID.randomUUID();
         UUID orangeId = UUID.randomUUID();
@@ -33,7 +33,6 @@ public class StorageService {
         products.put(milkId, new DiscountedProduct(milkId, "Молоко", 120, 25));
         products.put(breadId, new FixPriceProduct(breadId, "Хлеб"));
         products.put(eggsId, new FixPriceProduct(eggsId, "Яйца"));
-
 
         UUID appleArticleId = UUID.randomUUID();
         UUID bananaArticleId = UUID.randomUUID();
@@ -71,8 +70,9 @@ public class StorageService {
         return Optional.ofNullable(products.get(id));
     }
 
-
-    public List<UUID> getProductIds() {
-        return new ArrayList<>(products.keySet());
+    public Product getProductByIdOrThrow(UUID id) {
+        return getProductById(id)
+                .orElseThrow(() -> new NoSuchProductException("Продукт с ID " + id + " не найден"));
     }
+
 }
